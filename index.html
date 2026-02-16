@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מהלב לבינה - כלים טיפוליים | סיכום מקצועי</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-plum: #2D1B3D;
+            --warm-mauve: #6B4E71;
+            --soft-lavender: #9B7FA7;
+            --light-lilac: #D4C5D9;
+            --cream: #FDF6F0;
+            --coral: #E8836B;
+            --gold: #D4AF37;
+            --teal: #2F8592;
+            --deep-teal: #00606B;
+            --soft-mint: #E8F5F0;
+            --text-dark: #1A1A2E;
+            --text-mid: #4A4A5A;
+            --text-light: #7A7A8A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--deep-plum) 0%, var(--warm-mauve) 50%, var(--teal) 100%);
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(212,175,55,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(47,133,146,0.15) 0%, transparent 40%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-2%, 3%) rotate(1deg); }
+            50% { transform: translate(1%, -2%) rotate(-1deg); }
+            75% { transform: translate(3%, 1%) rotate(0.5deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 1;
+            padding: 2rem;
+            max-width: 800px;
+        }
+
+        .hero-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero h1 {
+            font-family: 'Frank Ruhl Libre', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero .meta-info {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+
+        .hero .meta-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        /* Navigation */
+        .toc {
+            background: white;
+            max-width: 900px;
+            margin: -3rem auto 3rem;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+            z-index: 2;
+        }
+
+        .toc h2 {
+            font-size: 1.4rem;
+            color: var(--deep-plum);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .toc-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            background: var(--cream);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .toc-item:hover {
+            background: var(--light-lilac);
+            transform: translateX(-4px);
+        }
+
+        .toc-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--deep-plum);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .toc-label {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Content */
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1.5rem 4rem;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 4rem;
+            scroll-margin-top: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--light-lilac);
+        }
+
+        .section-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .section-header h2 {
+            font-family: 'Frank Ruhl Libre', serif;
+            font-size: 2rem;
+            color: var(--deep-plum);
+        }
+
+        /* Cards */
+        .tool-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-right: 4px solid var(--teal);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .tool-card.insight {
+            border-right-color: var(--coral);
+        }
+
+        .tool-card.course {
+            border-right-color: var(--gold);
+            background: linear-gradient(135deg, #FFFDF5 0%, white 100%);
+        }
+
+        .tool-card h3 {
+            font-size: 1.3rem;
+            color: var(--deep-plum);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tool-card .date {
+            display: inline-block;
+            background: var(--soft-mint);
+            color: var(--deep-teal);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .tool-card p {
+            color: var(--text-mid);
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .tool-card strong {
+            color: var(--deep-plum);
+        }
+
+        .tool-card ul, .tool-card ol {
+            padding-right: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-card li {
+            color: var(--text-mid);
+            margin-bottom: 0.4rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--soft-mint) 0%, #F0F7FF 100%);
+            border-radius: 12px;
+            padding: 1.2rem 1.5rem;
+            margin: 1rem 0;
+            border-right: 3px solid var(--teal);
+        }
+
+        .highlight-box.warning {
+            background: linear-gradient(135deg, #FFF5F0 0%, #FFFAF5 100%);
+            border-right-color: var(--coral);
+        }
+
+        .highlight-box.gold {
+            background: linear-gradient(135deg, #FFFDF5 0%, #FFF8E6 100%);
+            border-right-color: var(--gold);
+        }
+
+        .highlight-box p {
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            background: var(--teal);
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-top: 0.8rem;
+            transition: background 0.3s;
+        }
+
+        .link-btn:hover {
+            background: var(--deep-teal);
+        }
+
+        .case-study {
+            background: linear-gradient(135deg, #F8F0FF 0%, white 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border: 1px dashed var(--soft-lavender);
+        }
+
+        .case-study h4 {
+            color: var(--warm-mauve);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .numbered-list {
+            counter-reset: item;
+            list-style: none;
+            padding: 0;
+        }
+
+        .numbered-list li {
+            counter-increment: item;
+            padding: 0.8rem 0;
+            padding-right: 3rem;
+            position: relative;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .numbered-list li::before {
+            content: counter(item);
+            position: absolute;
+            right: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--teal);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .scale-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 0.8rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .scale-emoji {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .scale-content h5 {
+            color: var(--deep-plum);
+            margin-bottom: 0.3rem;
+        }
+
+        .scale-content p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .stat-box .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--teal);
+            display: block;
+        }
+
+        .stat-box .label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.3rem;
+        }
+
+        /* Summary Table */
+        .tools-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin: 1.5rem 0;
+        }
+
+        .tools-table thead {
+            background: var(--deep-plum);
+            color: white;
+        }
+
+        .tools-table th {
+            padding: 1rem;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .tools-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid #eee;
+            background: white;
+        }
+
+        .tools-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tools-table tr:hover td {
+            background: var(--cream);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.15rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge.free {
+            background: #E8F5E8;
+            color: #2E7D32;
+        }
+
+        .badge.paid {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--deep-plum);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer .join-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: #25D366;
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .footer .join-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Print */
+        @media print {
+            .hero { min-height: auto; padding: 2rem; }
+            .tool-card { break-inside: avoid; }
+            .toc { break-after: page; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero .subtitle { font-size: 1.1rem; }
+            .toc-grid { grid-template-columns: 1fr; }
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+            .content { padding: 0 1rem 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-emoji">&#x1F9E0;&#x1F49C;</span>
+        <h1>מהלב לבינה</h1>
+        <p class="subtitle">כלים טיפוליים | בינה מלאכותית בשירות הטיפול</p>
+        <div class="meta-info">
+            <span>&#x1F4C5; נובמבר 2025 - פברואר 2026</span>
+            <span>&#x1F4DD; 30 פרסומים מקצועיים</span>
+            <span>&#x1F465; קבוצת וואטסאפ למטפלים</span>
+        </div>
+    </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<nav class="toc">
+    <h2>&#x1F4D1; תוכן עניינים</h2>
+    <div class="toc-grid">
+        <a href="#overview" class="toc-item">
+            <span class="toc-num">1</span>
+            <span class="toc-label">סקירה כללית ומפת הנושאים</span>
+        </a>
+        <a href="#tools-ai" class="toc-item">
+            <span class="toc-num">2</span>
+            <span class="toc-label">כלי AI בטיפול (7 כלים)</span>
+        </a>
+        <a href="#procrastination" class="toc-item">
+            <span class="toc-num">3</span>
+            <span class="toc-label">דחיינות - מנגנונים וטיפול</span>
+        </a>
+        <a href="#regulation" class="toc-item">
+            <span class="toc-num">4</span>
+            <span class="toc-label">ויסות רגשי והצפה</span>
+        </a>
+        <a href="#narratives" class="toc-item">
+            <span class="toc-num">5</span>
+            <span class="toc-label">סיפורים וייצוגים ויזואליים</span>
+        </a>
+        <a href="#cognitive" class="toc-item">
+            <span class="toc-num">6</span>
+            <span class="toc-label">זיכרון עבודה ועומס קוגניטיבי</span>
+        </a>
+        <a href="#summary" class="toc-item">
+            <span class="toc-num">7</span>
+            <span class="toc-label">טבלת סיכום כלים + קישורים</span>
+        </a>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<main class="content">
+
+    <!-- SECTION 1: Overview -->
+    <section id="overview" class="section">
+        <div class="section-header">
+            <div class="section-icon" style="background: linear-gradient(135deg, var(--deep-plum), var(--warm-mauve));">&#x1F50D;</div>
+            <h2>סקירה כללית</h2>
+        </div>
+
+        <div class="tool-card">
+            <h3>מה זו קבוצת "מהלב לבינה"?</h3>
+            <p>קבוצת וואטסאפ מקצועית למטפלים, שמנוהלת על ידי שתי מטפלות (מספרי טלפון 972508689809 ו-972526177611, כולל Gat Barami) ומתמקדת בחיבור בין <strong>בינה מלאכותית לעולם הטיפול</strong>.</p>
+
+            <div class="highlight-box">
+                <p><strong>מבנה הפרסום:</strong></p>
+                <p>&#x1F4C5; <strong>ימי ראשון</strong> - כלי טיפולי חדש (לרוב מבוסס AI)</p>
+                <p>&#x1F4C5; <strong>ימי חמישי</strong> - תובנה מקצועית להעמקה</p>
+            </div>
+
+            <p>הקבוצה פועלת מנובמבר 2025 ומפרסמת תוכן שבועי בנושאים: <strong>כלי AI טיפוליים, דחיינות, ויסות רגשי, תפקודים ניהוליים, סיפורים בטיפול וייצוגים ויזואליים</strong>.</p>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-box">
+                <span class="number">7</span>
+                <span class="label">כלי AI שהוצגו</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">3</span>
+                <span class="label">נושאים מרכזיים</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">2</span>
+                <span class="label">קורסים שהוצעו</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">4</span>
+                <span class="label">חודשי פעילות</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: AI Tools -->
+    <section id="tools-ai" class="section">
+        <div class="section-header">
+            <div class="section-icon" style="background: linear-gradient(135deg, var(--teal), var(--deep-teal));">&#x1F916;</div>
+            <h2>כלי AI בטיפול</h2>
+        </div>
+
+        <!-- Tool 1: Fredo -->
+        <div class="tool-card">
+            <span class="date">9 בנובמבר 2025</span>
+            <h3>&#x1F4F1; Fredo - בוט וואטסאפ לניהול משימות</h3>
+            <p><strong>מה זה:</strong> בוט חינמי בוואטסאפ מבוסס AI שמאפשר ניהול משימות דרך הודעות טקסט או הקלטות קוליות.</p>
+
+            <div class="highlight-box">
+                <p><strong>הפיצ'ר הבולט:</strong> Fredo יכול <strong>להתקשר טלפונית</strong> כדי לתזכר משימות - בניגוד להתראות רגילות שאנשים נוטים להתעלם מהן, לרוב לא מתעלמים משיחות טלפון.</p>
+            </div>
+
+            <p><strong>למה זה רלוונטי בטיפול:</strong></p>
+            <ul>
+                <li>מותאם למטופלים עם <strong>הפרעת קשב</strong> וקושי בניהול זמן/זיכרון</li>
+                <li>פועל מתוך וואטסאפ - אפליקציה שכבר בשימוש יומיומי</li>
+                <li>אין צורך לזכור לפתוח אפליקציה נפרדת</li>
+                <li>משתלב בשגרה הקיימת של המטופל</li>
+            </ul>
+
+            <p><strong>שימוש בתהליך הטיפולי:</strong></p>
+            <ol>
+                <li>זיהוי מדויק של מוקד הקושי: שכחה? קושי להתחיל?</li>
+                <li>אם מדובר בשכחה - הכלי יכול לתת מענה</li>
+                <li>אם מדובר בקושי אחר - תזכורות לבד לא יפתרו את הבעיה</li>
+            </ol>
+
+            <p><strong>מספר לשמירה:</strong> +972 52-527-7961</p>
+        </div>
+
+        <!-- Tool 2: Nano Banana -->
+        <div class="tool-card">
+            <span class="date">23 בנובמבר 2025</span>
+            <h3>&#x1F34C; Nano Banana (Google) - יצירת כלים ויזואליים</h3>
+            <p><strong>מה זה:</strong> כלי של גוגל שמאפשר <strong>לשלב טקסט בעברית בתוך תמונות</strong> וליצור כלים טיפוליים ויזואליים בקליק אחד.</p>
+
+            <div class="highlight-box gold">
+                <p><strong>20 רעיונות ליצירת כלי טיפול ויזואליים:</strong></p>
+            </div>
+
+            <ol>
+                <li>אבני דרך בהתפתחות הילד לפי גילאים</li>
+                <li>פירוק פעולות מורכבות לשלבים</li>
+                <li>המחשת מודל CBT (מחשבה-רגש-התנהגות)</li>
+                <li>הסבר מערכת העצבים האוטונומית</li>
+                <li>מפת רגשות צבעונית</li>
+                <li>סולם חזותי למעקב סימפטומים</li>
+                <li>גלגל הצרכים של מאסלו</li>
+                <li>שלבי התארגנות בבוקר</li>
+                <li>הדרכה ויזואלית לנשימות</li>
+                <li>מפת נקודות לחיצה לחרדה</li>
+                <li>תרשים טכניקות הארקה (Grounding)</li>
+                <li>תרגילי הרפיית שרירים</li>
+                <li>מפת הגוף - איפה מרגישים רגשות</li>
+                <li>קו זמן של אירועי חיים</li>
+                <li>מפת תמיכה חברתית</li>
+                <li>הסבר הפרעות נפשיות (דיכאון, חרדה, PTSD)</li>
+                <li>מפת מחשבות אוטומטיות</li>
+                <li>תוכנית בטחון אישית במשבר</li>
+                <li>היררכיית חשיפה מדורגת (CBT)</li>
+                <li>רשימת פעולות לטיפול עצמי</li>
+            </ol>
+
+            <div class="highlight-box">
+                <p><strong>דוגמה לפרומפט פשוט:</strong></p>
+                <p>"צור לי קלפי רגשות מינימליסטיים מאויירים בצבעי עפרון ומעוצבים עם חתול חמוד. עמוד לאורך עם 16 רגשות. כל קלף מעוצב עם מסגרת יפה. הקלפים על רקע לבן. הכתב בעברית ללא ניקוד"</p>
+            </div>
+
+            <a href="https://youtu.be/zhLvC8ErKW8" class="link-btn" target="_blank">&#x1F3AC; סרטון הדרכה</a>
+        </div>
+
+        <!-- Tool 3: SpeedyAI -->
+        <div class="tool-card">
+            <span class="date">28 בדצמבר 2025</span>
+            <h3>&#x260E;&#xFE0F; SpeedyAI - מחכה על הקו במקומך</h3>
+            <p><strong>מה זה:</strong> שירות חינמי שמחכה עבורך על הקו למוקדים טלפוניים. ברגע שנציג עונה, המערכת מחייגת אליך ומחברת לשיחה.</p>
+
+            <div class="highlight-box">
+                <p><strong>למה זה כלי טיפולי:</strong> שיחות למוקדים טלפוניים הן מהמשימות שהכי נדחות. ההמתנה על הקו יוצרת <strong>עומס קוגניטיבי ותסכול</strong> שגורמים להימנעות. הפחתת "חיכוך" במשימות יומיומיות מאפשרת למטופלים לשמור אנרגיה למקומות שחשובים לצמיחה.</p>
+            </div>
+
+            <a href="https://www.speedyai.co.il/" class="link-btn" target="_blank">&#x1F517; לכלי SpeedyAI</a>
+        </div>
+
+        <!-- Tool 4: Externalization -->
+        <div class="tool-card">
+            <span class="date">4 בינואר 2026</span>
+            <h3>&#x1F5E3;&#xFE0F; החצנת הקושי באמצעות AI</h3>
+            <p><strong>מה זה:</strong> טכניקה מהטיפול הנרטיבי שבה AI הופך קושי או רגש לדמות שהמטופל יכול לנהל איתה דיאלוג כתוב.</p>
+
+            <p><strong>איך עובד בפועל:</strong></p>
+            <ol>
+                <li><strong>הגדרה:</strong> המטופל מגדיר קושי (למשל: "הביקורת העצמית", "הדחיינות", "החרדה")</li>
+                <li><strong>פרסונליזציה:</strong> ה-AI הופך את הקושי לדמות שמנסה להגן על המטופל בדרכה (לא דמות "רעה")</li>
+                <li><strong>דיאלוג:</strong> המטופל מראיין את הדמות: "ממה את מגנה עליי?", "מתי הופעת לראשונה?", "מה יקרה אם תנוחי קצת?"</li>
+            </ol>
+
+            <div class="highlight-box">
+                <p><strong>ערך מוסף:</strong></p>
+                <p>&#x2714;&#xFE0F; הפרדה פיזית בין המטופל לבעיה ("אני מדבר עם הדחיינות" במקום "אני דחיין")</p>
+                <p>&#x2714;&#xFE0F; הורדת אשמה - זיהוי כוונה חיובית של מנגנוני הגנה</p>
+                <p>&#x2714;&#xFE0F; זמינות - אפשר לתרגל בבית בין מפגשים</p>
+            </div>
+
+            <a href="https://docs.google.com/document/d/1u4MeEbvRe70C1M6sLuA8WFcvtaFUfXcroir913oHkKU/edit" class="link-btn" target="_blank">&#x1F4C4; פרומפט להעתקה</a>
+        </div>
+
+        <!-- Tool 5: Grok -->
+        <div class="tool-card">
+            <span class="date">11 בינואר 2026</span>
+            <h3>&#x1F3AC; Grok - הנפשת תמונות סטטיות</h3>
+            <p><strong>מה זה:</strong> כלי AI חינמי שמפיח חיים בתמונות סטטיות והופך אותן לסרטון קצר.</p>
+
+            <p><strong>שימושים טיפוליים:</strong></p>
+            <ul>
+                <li>&#x1F479; המפלצת מהציור פתאום רוקדת (לא מפחידה)</li>
+                <li>&#x1F30A; המקום הבטוח מקבל תנועה אמיתית של מים ורוח</li>
+                <li>&#x1F0CF; קלף טיפולי מתחיל לזוז (אפשר לחשוב מה יקרה רגע אחרי)</li>
+            </ul>
+
+            <p>זמין כאפליקציה לטלפון - אפשר לעבוד ישירות מהמכשיר.</p>
+
+            <a href="https://apps.apple.com/us/app/grok/id6670324846" class="link-btn" target="_blank">&#x1F4F2; הורדת האפליקציה</a>
+        </div>
+
+        <!-- Tool 6: YouTube Summary -->
+        <div class="tool-card">
+            <span class="date">11 בדצמבר 2025</span>
+            <h3>&#x1F4FA; YouTube Summary - תמלול סרטונים</h3>
+            <p><strong>מה זה:</strong> תוסף כרום שמתמלל סרטוני YouTube ומאפשר לקחת את התמלול לכלי AI שיתרגם, יסכם ויארגן את המידע.</p>
+
+            <p><strong>שם התוסף:</strong> YouTube Summary with ChatGPT & Claude</p>
+
+            <div class="highlight-box">
+                <p><strong>טיפ:</strong> אפשר גם להוסיף כתוביות בעברית לכל סרטון YouTube דרך הגדרות > כתוביות > תרגום אוטומטי > עברית</p>
+            </div>
+
+            <a href="https://youtu.be/uy_FKw0Flb8" class="link-btn" target="_blank">&#x1F3AC; סרטון הדרכה להתקנה</a>
+        </div>
+
+        <!-- Tool 7: Story Book -->
+        <div class="tool-card">
+            <span class="date">8 בפברואר 2026</span>
+            <h3>&#x1F4D6; Google Story Book - ספרונים טיפוליים</h3>
+            <p><strong>מה זה:</strong> כלי של גוגל ליצירת ספרים/מדריכים בכמה קליקים. אפשר לבנות את הספר <strong>יחד עם המטופל</strong>, מתוך החיים שלו, השפה שלו והכלים שעובדים לו.</p>
+
+            <p><strong>שימושים:</strong></p>
+            <ul>
+                <li>&#x1F4D8; ספרון אישי: "איך המוח שלי עובד כשאני מוצף", "המדריך שלי לדחיינות"</li>
+                <li>&#x1F4D8; סיכום תהליך טיפולי: כלים, תובנות ורגעים משמעותיים</li>
+                <li>&#x1F4D8; ספרון פסיכו-חינוכי מותאם אישית</li>
+                <li>&#x1F4D8; ספרון תרגול בית: כל פרק = כלי אחד ברור</li>
+                <li>&#x1F4D8; ספרון הכנה למצבים עתידיים (לחץ, חזרה לעבודה)</li>
+            </ul>
+
+            <div class="highlight-box gold">
+                <p><strong>הערך הגדול:</strong> יצירת <strong>זיכרון חיצוני</strong> שהמטופל באמת יפתח וישתמש בו. הורדת עומס קוגניטיבי והפיכת ידע טיפולי למשהו מוחשי, אישי ושימושי.</p>
+            </div>
+
+            <a href="https://gemini.google/il/overview/storybook/?hl=iw" class="link-btn" target="_blank">&#x1F517; כלי Story Book</a>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Procrastination -->
+    <section id="procrastination" class="section">
+        <div class="section-header">
+            <div class="section-icon" style="background: linear-gradient(135deg, var(--coral), #D4654E);">&#x23F3;</div>
+            <h2>דחיינות - מנגנונים וטיפול</h2>
+        </div>
+
+        <div class="tool-card insight">
+            <span class="date">13 בנובמבר 2025</span>
+            <h3>&#x1F4A1; האם תזכורות תמיד עובדות?</h3>
+
+            <div class="highlight-box warning">
+                <p><strong>תובנת מפתח:</strong> "שמת לזה תזכורת, לא?" - זו אולי ההצעה הכי נפוצה, אך לא תמיד הבעיה היא בזיכרון. לפעמים הקושי הוא בביצוע, לא בידע.</p>
+            </div>
+
+            <p><strong>שלוש סיבות שתזכורות לא עובדות:</strong></p>
+            <ol>
+                <li><strong>הפרעה בביצוע, לא בידע:</strong> "אני לא הצלחתי להתניע למרות שידעתי" - התזכורת רק מזכירה מה לא מצליחים לעשות</li>
+                <li><strong>הצפה רגשית:</strong> כשהתזכורת צלצלה ברגע של עומס רגשי, הפונקציות הניהוליות לא זמינות</li>
+                <li><strong>אי-התאמה לקושי האמיתי:</strong> פתרון לבעיית זיכרון לא יעבוד לבעיית יזימה</li>
+            </ol>
+
+            <div class="highlight-box">
+                <p><strong>מה כן לעשות:</strong></p>
+                <p>1. לפני הצעת אסטרטגיה - בירור אמיתי: זיכרון? יזימה? ויסות רגשי? גמישות קוגניטיבית?</p>
+                <p>2. אין אסטרטגיה גנרית שעובדת לכולם</p>
+                <p>3. כשאסטרטגיה לא עובדת - זה לא "חוסר שיתוף פעולה" אלא סימן שצריך להעמיק</p>
+            </div>
+        </div>
+
+        <div class="tool-card insight">
+            <span class="date">4 בדצמבר 2025</span>
+            <h3>&#x1F9E0; שלושת סוגי הדחיינות</h3>
+            <p><strong>"דחיינות זה לא עצלות - זה נוירולוגיה"</strong></p>
+
+            <div class="scale-item">
+                <span class="scale-emoji">&#x26A1;</span>
+                <div class="scale-content">
+                    <h5>1. קושי בהתנעה (אקטיבציה)</h5>
+                    <p>רוצים לפעול, אבל יש תחושת "שיתוק" פנימי. חומה בלתי נראית בין הכוונה למעשה.</p>
+                </div>
+            </div>
+
+            <div class="scale-item">
+                <span class="scale-emoji">&#x1F9E9;</span>
+                <div class="scale-content">
+                    <h5>2. קושי ביזימה וקשיים קוגניטיביים</h5>
+                    <p>לא מתחילים כי לא מבינים את המשימה, לא מצליחים לקבל החלטה, או נתקעים באמצע.</p>
+                </div>
+            </div>
+
+            <div class="scale-item">
+                <span class="scale-emoji">&#x1F494;</span>
+                <div class="scale-content">
+                    <h5>3. קושי רגשי</h5>
+                    <p>"אם זה לא יהיה מושלם, אז למה בכלל", "אני לא מספיק טוב/ה", "אני בטוח לא אצליח" - פרפקציוניזם ופחד.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box gold">
+                <p><strong>העיקרון:</strong> הטיפול בקושי התנעה שונה לחלוטין מהטיפול בפרפקציוניזם ומהטיפול בקושי תכנון. כשמבינים את ה-"למה" האמיתי, אפשר לתת מענה מתאים.</p>
+            </div>
+        </div>
+
+        <div class="tool-card">
+            <span class="date">7 בדצמבר 2025</span>
+            <h3>&#x1F3AF; מקרה מהקליניקה: בוט AI לאקטיבציה</h3>
+
+            <div class="case-study">
+                <h4>&#x1F4CB; Case Study: מטופלת עם הפרעת קשב + בירוקרטיה של בניית בית</h4>
+                <p><strong>אבחון ראשוני (שגוי):</strong> דחיינות על רקע אקטיבציה (בעיית דופמין קלאסית)</p>
+                <p><strong>מה באמת קרה:</strong> אחרי 8 פגישות ללא התקדמות, עצירה לחקירה חשפה שמדובר ב<strong>פחד</strong> - ככל שהבירוקרטיה מתקדמת יש יותר הוצאות, והיא חששה מקשיי ארגון שיכניסו אותה לחובות.</p>
+                <p><strong>התהליך:</strong> עבודה על מנגנון הפחד &rarr; חזרה לאקטיבציה &rarr; מציאת אסטרטגיות אישיות (מוזיקה + דדליינים קטנים + הפחתת בחירה)</p>
+                <p><strong>הפתרון:</strong> בוט AI שבוחר שיר רנדומלי ביוטיוב, והמטופלת מתחייבת לעבוד רק לאורך השיר.</p>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>שני עקרונות מפתח:</strong></p>
+                <p>1. כשמבינים את המנגנון - אפשר להתערב בצורה מדויקת</p>
+                <p>2. כשמבינים את האסטרטגיה שעובדת - אפשר לבנות כלים שיעזרו להשתמש בה</p>
+            </div>
+
+            <a href="https://chatgpt.com/g/g-693490c5d41881918b446d954f0efc44-bvm-bvt" class="link-btn" target="_blank">&#x1F916; הבוט לאקטיבציה (ChatGPT)</a>
+        </div>
+    </section>
+
+    <!-- SECTION 4: Emotional Regulation -->
+    <section id="regulation" class="section">
+        <div class="section-header">
+            <div class="section-icon" style="background: linear-gradient(135deg, #E8836B, #D4654E);">&#x1F49C;</div>
+            <h2>ויסות רגשי והצפה</h2>
+        </div>
+
+        <div class="tool-card">
+            <span class="date">18 בינואר 2026</span>
+            <h3>&#x1F4F1; AI כזיכרון חיצוני בהצפה רגשית</h3>
+
+            <div class="highlight-box warning">
+                <p><strong>הבעיה המרכזית:</strong> בזמן הצפה רגשית, קשה למוח לחשב, לבחור, או <strong>לשלוף את האסטרטגיות לוויסות</strong> שנלמדו בקליניקה. זיכרון העבודה פשוט לא זמין.</p>
+            </div>
+
+            <p><strong>הפתרון: להעביר את האחריות מהמוח המוצף אל מערכת חיצונית</strong></p>
+
+            <p><strong>שלב 1 - זיהוי אסטרטגיות:</strong> מה מווסת את המטופל? (ויסות דרך הגוף, משפטי עוגן, קרקוע, נשימה, ויסות חושי, שינוי פרשנות)</p>
+
+            <p><strong>שלב 2 - הזנה ל-AI (בזמן רגיעה):</strong></p>
+            <ol>
+                <li>מה מווסת אותי?</li>
+                <li>איך לדבר אליי כשאני בהצפה? (קצר / ישיר / בלי שאלות)</li>
+                <li>הנחיות: "רק פעולה אחת בכל פעם", "בלי הסברים"</li>
+            </ol>
+
+            <p><strong>שלב 3 - יצירת "חדר קבוע":</strong> צ'אט אחד קבוע ב-ChatGPT (אפשר לקרוא לו "העוגן שלי" ולנעוץ בראש הרשימה).</p>
+
+            <div class="highlight-box gold">
+                <p><strong>למה חדר קבוע?</strong></p>
+                <p>1. <strong>זיכרון היסטורי</strong> - ה-AI כבר מכיר את המטופל</p>
+                <p>2. <strong>אובייקט מעבר דיגיטלי</strong> - מרחב מוכר = תחושת ביטחון</p>
+                <p>3. <strong>הוכחת מסוגלות</strong> - גלילה למעלה מראה את כל הפעמים שהמטופל שרד הצפה</p>
+            </div>
+
+            <p><strong>בזמן אמת:</strong> המטופל שולח "אני בהצפה" &rarr; ה-AI מחזיר מיד הנחיה אחת, פשוטה, מותאמת.</p>
+        </div>
+
+        <div class="tool-card">
+            <span class="date">25 בינואר 2026</span>
+            <h3>&#x1F9F6; סולם ויסות בפלסטלינה</h3>
+            <p><strong>כלי לא-טכנולוגי:</strong> שימוש בפלסטלינה רכה או טרה-פלסט להמחשת ויסות רגשי. <strong>עוצמת הלחיצה = עוצמת הרגש.</strong></p>
+
+            <div class="scale-item">
+                <span class="scale-emoji">&#x1F98B;</span>
+                <div class="scale-content">
+                    <h5>דרגה 1 - מגע פרפר</h5>
+                    <p>מגע עדין, רק להרגיש את החומר בלי להזיז אותו</p>
+                </div>
+            </div>
+
+            <div class="scale-item">
+                <span class="scale-emoji">&#x1F95A;</span>
+                <div class="scale-content">
+                    <h5>דרגה 2 - להחזיק ביצה</h5>
+                    <p>לחיצה עדינה. חזק כדי שלא תיפול, חלש כדי שלא תישבר</p>
+                </div>
+            </div>
+
+            <div class="scale-item">
+                <span class="scale-emoji">&#x1F91D;</span>
+                <div class="scale-content">
+                    <h5>דרגה 3 - לחיצת יד</h5>
+                    <p>נוכחות מורגשת, לחיצה חברית וברורה</p>
+                </div>
+            </div>
+
+            <div class="scale-item">
+                <span class="scale-emoji">&#x1F9F9;</span>
+                <div class="scale-content">
+                    <h5>דרגה 4 - לפרק את הצורה</h5>
+                    <p>עוצמה מרבית. כמו ללוש בצק חזק כשכועסים - הפלסטלינה יוצאת בין האצבעות</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>למה עובד:</strong></p>
+                <p>&#x2714;&#xFE0F; <strong>שיקוף חזותי</strong> - הלחיצה משאירה טביעות אצבע, המטופל רואה את "עוצמת הרגש"</p>
+                <p>&#x2714;&#xFE0F; <strong>פורקן גופני בטוח</strong></p>
+                <p>&#x2714;&#xFE0F; <strong>שפה משותפת</strong> - מציאת דימוי אישי לכל רגש</p>
+                <p>&#x2714;&#xFE0F; <strong>דיוק</strong> - רגש הוא סקאלה, לא "כן/לא"</p>
+            </div>
+
+            <a href="https://youtu.be/nAuwF2XBVGU" class="link-btn" target="_blank">&#x1F3AC; סרטון הסבר הכלי</a>
+        </div>
+    </section>
+
+    <!-- SECTION 5: Cognitive -->
+    <section id="cognitive" class="section">
+        <div class="section-header">
+            <div class="section-icon" style="background: linear-gradient(135deg, var(--warm-mauve), var(--soft-lavender));">&#x1F9E0;</div>
+            <h2>זיכרון עבודה ועומס קוגניטיבי</h2>
+        </div>
+
+        <div class="tool-card insight">
+            <span class="date">29 בינואר 2026</span>
+            <h3>&#x1F300; לופ מחשבתי ועומס על זיכרון העבודה</h3>
+
+            <p><strong>לופ מחשבתי</strong> הוא לא רק תוכן מטריד - הוא תהליך אקטיבי. כדי שלופ ימשיך להתקיים, המוח צריך:</p>
+            <ul>
+                <li>להחזיק את המחשבה זמינה</li>
+                <li>לחזור עליה שוב ושוב</li>
+                <li>לעדכן, להשוות, לבדוק משמעות</li>
+            </ul>
+            <p>כל אלה הן פונקציות של <strong>זיכרון העבודה</strong>.</p>
+
+            <div class="highlight-box">
+                <p><strong>התובנה:</strong> העמסה מכוונת על זיכרון העבודה באמצעות תרגילים קוגניטיביים יכולה <strong>לקטוע לופ מחשבתי ולהוריד עוררות רגשית</strong>.</p>
+            </div>
+
+            <p><strong>דוגמאות לתרגילים:</strong></p>
+            <ul>
+                <li>חזרה על מספר טלפון מהסוף להתחלה</li>
+                <li>פתרון תרגיל חשבון</li>
+                <li>אמירת משפט שובר שיניים</li>
+                <li>משימה קוגניטיבית תובענית אחרת</li>
+            </ul>
+
+            <div class="highlight-box warning">
+                <p><strong>התנאים:</strong></p>
+                <p>&#x2757; המשימה צריכה להיות <strong>מספיק תובענית</strong> - כדי שתתפוס מקום במערכת</p>
+                <p>&#x2757; אבל <strong>לא קשה מדי</strong> - כדי שלא תהיה מתסכלת ותעלה עוררות</p>
+                <p>&#x1F4A1; זיכרון העבודה הוא בעל קיבולת מוגבלת - כשהוא מלא, הוא פחות פנוי ללופ</p>
+            </div>
+        </div>
+
+        <div class="tool-card insight">
+            <span class="date">5 בפברואר 2026</span>
+            <h3>&#x1F514; Asynchronous Callback - ייצוגים ויזואליים בלמידה</h3>
+
+            <p>מושג מעולם התכנות שמודגם באנלוגיה מוכרת: <strong>ביפר במסעדה</strong></p>
+
+            <div class="scale-item">
+                <span class="scale-emoji">&#x1F354;</span>
+                <div class="scale-content">
+                    <h5>ההזמנה בדלפק</h5>
+                    <p>= שליחת המשימה</p>
+                </div>
+            </div>
+            <div class="scale-item">
+                <span class="scale-emoji">&#x1F4AC;</span>
+                <div class="scale-content">
+                    <h5>הזמן שיושבים ומחכים</h5>
+                    <p>= עבודה "אסינכרונית"</p>
+                </div>
+            </div>
+            <div class="scale-item">
+                <span class="scale-emoji">&#x1F50A;</span>
+                <div class="scale-content">
+                    <h5>הביפר שרוטט</h5>
+                    <p>= קורא חזרה עם התוצאה (callback)</p>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <p><strong>למה זה עובד בטיפול:</strong></p>
+                <p>1. <strong>למידה מעוגנת בגוף</strong> - מושג שנקשר לתחושות נקלט טוב יותר</p>
+                <p>2. <strong>הפחתת עומס על זיכרון העבודה</strong> - ייצוג ויזואלי מחזיק מידע ב"תמונה אחת"</p>
+                <p>3. <strong>בניית משמעות דרך דימוי מוכר</strong> - גשר בין מופשט לחוויה חיה</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5B: Narratives -->
+    <section id="narratives" class="section">
+        <div class="section-header">
+            <div class="section-icon" style="background: linear-gradient(135deg, #D4AF37, #C4A030);">&#x1F4D6;</div>
+            <h2>סיפורים בטיפול</h2>
+        </div>
+
+        <div class="tool-card insight">
+            <span class="date">12 בפברואר 2026</span>
+            <h3>&#x270D;&#xFE0F; הסיפור שאנחנו מספרים לעצמנו</h3>
+            <p><em>"אני מזוהה יותר עם זה שכבר אינו קיים עוד מאשר עם זה שקיים בפועל ממש"</em></p>
+
+            <p>אנחנו בונים את הסיפור של עצמנו ואז מאמינים לסיפור. בוחרים זיכרונות, מדגישים רגעים, מחליטים מה מייצג אותנו - ולפעמים <strong>מזוהים יותר עם הסיפור שכבר קרה מאשר עם מי שאנחנו עכשיו</strong>.</p>
+
+            <div class="highlight-box gold">
+                <p><strong>עקרונות בעבודה עם סיפורים:</strong></p>
+                <p>&#x1F4D6; העבר הוא חומר גלם - לא גזירת גורל</p>
+                <p>&#x1F4D6; סיפור מאפשר <strong>מרחק</strong>. מרחק מאפשר <strong>בחירה</strong>. בחירה מאפשרת <strong>תנועה</strong>.</p>
+                <p>&#x1F4D6; התנועה הזו - היא כבר שינוי</p>
+            </div>
+
+            <p>בקליניקה: מזמינים מטופלים להסתכל על הסיפור שלהם כעל <strong>סיפור שאפשר ללמוד ממנו</strong>, ולא בהכרח כסיפור שמגדיר אותם.</p>
+        </div>
+    </section>
+
+    <!-- SECTION 7: Summary Table -->
+    <section id="summary" class="section">
+        <div class="section-header">
+            <div class="section-icon" style="background: linear-gradient(135deg, var(--deep-plum), var(--teal));">&#x1F4CB;</div>
+            <h2>טבלת סיכום כלים + קישורים</h2>
+        </div>
+
+        <table class="tools-table">
+            <thead>
+                <tr>
+                    <th>כלי</th>
+                    <th>תיאור</th>
+                    <th>שימוש טיפולי</th>
+                    <th>עלות</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Fredo</strong></td>
+                    <td>בוט וואטסאפ לניהול משימות</td>
+                    <td>הפרעת קשב, ניהול זמן</td>
+                    <td><span class="badge free">חינם</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Nano Banana</strong></td>
+                    <td>יצירת תמונות עם טקסט בעברית</td>
+                    <td>כלים ויזואליים, קלפי רגשות</td>
+                    <td><span class="badge free">חינם</span></td>
+                </tr>
+                <tr>
+                    <td><strong>SpeedyAI</strong></td>
+                    <td>המתנה על הקו למוקדים</td>
+                    <td>הפחתת חיכוך במשימות</td>
+                    <td><span class="badge free">חינם</span></td>
+                </tr>
+                <tr>
+                    <td><strong>ChatGPT/Gemini</strong></td>
+                    <td>החצנת קשיים (טיפול נרטיבי)</td>
+                    <td>דיאלוג עם "דמות" של הקושי</td>
+                    <td><span class="badge free">חינם/משלם</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Grok</strong></td>
+                    <td>הנפשת תמונות סטטיות</td>
+                    <td>ציורים, קלפים, מקומות בטוחים</td>
+                    <td><span class="badge free">חינם</span></td>
+                </tr>
+                <tr>
+                    <td><strong>YT Summary</strong></td>
+                    <td>תמלול סרטוני YouTube</td>
+                    <td>נגישות תוכן מקצועי</td>
+                    <td><span class="badge free">חינם</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Story Book</strong></td>
+                    <td>יצירת ספרונים עם Google</td>
+                    <td>זיכרון חיצוני, סיכום טיפולי</td>
+                    <td><span class="badge free">חינם</span></td>
+                </tr>
+                <tr>
+                    <td><strong>בוט אקטיבציה</strong></td>
+                    <td>GPT מותאם: שיר + משימה קטנה</td>
+                    <td>דחיינות מסוג אקטיבציה</td>
+                    <td><span class="badge free">חינם</span></td>
+                </tr>
+                <tr>
+                    <td><strong>פלסטלינה/טרה-פלסט</strong></td>
+                    <td>סולם ויסות רגשי מוחשי</td>
+                    <td>המחשת עוצמות רגש</td>
+                    <td><span class="badge free">חינם</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="tool-card course" style="margin-top: 2rem;">
+            <h3>&#x1F393; קורסים שהוצעו</h3>
+
+            <div class="highlight-box gold">
+                <p><strong>1. קורס דחיינות למטפלים</strong></p>
+                <p>פרוטוקול מובנה לטיפול בדחיינות + בניית כלי AI מותאמים למטופלים</p>
+                <p>35+ מטפלים הצטרפו | התחיל 12.12.2025</p>
+            </div>
+
+            <div class="highlight-box gold" style="margin-top: 1rem;">
+                <p><strong>2. קורס RESET - ויסות רגשי</strong></p>
+                <p>טיפול בקושי בוויסות רגשי כחלק מתפקודים ניהוליים</p>
+                <p>פרוטוקול טיפולי מובנה + מפגשי לייב + קבוצת התייעצות + כלי AI</p>
+                <p><a href="https://shlemimcenter.co.il/emotional-regulation/" target="_blank">לפרטים</a></p>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 1rem;">
+                <p><strong>אתגר "עכבה לטובה"</strong></p>
+                <p>העמקה בנושא עכבות ומנגנוני דחיינות</p>
+                <p><a href="https://shikum.ravpage.co.il/AKEVA4" target="_blank">לפרטים</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Takeaways -->
+    <section class="section">
+        <div class="section-header">
+            <div class="section-icon" style="background: linear-gradient(135deg, #25D366, #128C7E);">&#x2B50;</div>
+            <h2>תובנות מפתח</h2>
+        </div>
+
+        <div class="tool-card">
+            <ol class="numbered-list">
+                <li><strong>AI הוא לא תחליף לטיפול, אלא כלי בארגז הכלים.</strong> הוא משרת את המטפל ואת המטופל - לא מחליף את הקשר הטיפולי.</li>
+                <li><strong>לפני שמציעים פתרון - להבין את המנגנון.</strong> תזכורת לא תעזור למי שהקושי שלו הוא ביזימה, ולא בזיכרון.</li>
+                <li><strong>הטכנולוגיה צריכה לשרת את מה שכבר עובד.</strong> קודם מזהים אסטרטגיה שמתאימה למטופל, ואז בונים כלי שתומך בה.</li>
+                <li><strong>הפחתת עומס קוגניטיבי = הגברת יכולת.</strong> AI כזיכרון חיצוני, ייצוגים ויזואליים, והמחשות מוחשיות - כל אלה מפנים מקום למוח לעבוד.</li>
+                <li><strong>כלים טיפוליים צריכים להיות נגישים.</strong> רוב הכלים שהוצגו הם חינמיים ועובדים מהטלפון - בדיוק איפה שהמטופלים נמצאים.</li>
+                <li><strong>ויסות רגשי הוא סקאלה, לא כפתור.</strong> הכלים המוחשיים (כמו פלסטלינה) עוזרים למטופלים להבין שרגש הוא טווח, לא "כן/לא".</li>
+            </ol>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <p>&#x1F49C; תוכן מקבוצת "מהלב לבינה - כלים טיפוליים"</p>
+    <p>נובמבר 2025 - פברואר 2026 | מאורגן ומעובד לפורמט בלוג מקצועי</p>
+    <a href="https://chat.whatsapp.com/IGNhhS73LcdD44zTeBkprs" class="join-btn" target="_blank">
+        &#x1F4AC; הצטרפות לקבוצה
+    </a>
+</footer>
+
+</body>
+</html>
